@@ -28,7 +28,8 @@ impl Modify for SecurityAddon {
         crate::routes::health::healthz,
         crate::routes::generate::generate_contract,
         crate::routes::generate::list_generated_contracts,
-        crate::routes::reviews::list_reviews
+        crate::routes::reviews::list_reviews,
+        crate::routes::typeahead::typeahead
     ),
     components(
         schemas(
@@ -45,7 +46,10 @@ impl Modify for SecurityAddon {
             crate::routes::generate::GeneratedContractsListRes,
             // Reviews
             crate::routes::reviews::ReviewItem,
-            crate::routes::reviews::ReviewsListRes
+            crate::routes::reviews::ReviewsListRes,
+            // Typeahead
+            crate::routes::typeahead::TypeaheadItem,
+            crate::routes::typeahead::TypeaheadResponse
         )
     ),
     modifiers(&SecurityAddon),
@@ -53,7 +57,8 @@ impl Modify for SecurityAddon {
         (name = "health", description = "Health check endpoints"),
         (name = "auth", description = "Authentication & registration endpoints"),
         (name = "contracts", description = "Generated contracts endpoints"),
-        (name = "reviews", description = "Reviews listing endpoints")
+        (name = "reviews", description = "Reviews listing endpoints"),
+        (name = "typeahead", description = "Typeahead autocomplete for companies and tags")
     )
 )]
 pub struct ApiDoc;
